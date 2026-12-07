@@ -22,20 +22,35 @@
             margin-bottom: 40px;
         }
         .gallery {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px;
+            position: relative;
+            --gap: 16px;
+            --columns: 3;
+        }
+        .gallery > a {
+            position: absolute;
+            display: block;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 6px rgba(0,0,0,.14);
+        }
+        @media (max-width: 940px) {
+            .gallery { --columns: 2; --gap: 12px; }
+        }
+        @media (max-width: 580px) {
+            .gallery { --columns: 1; --gap: 14px; }
+            .container { padding: 14px; }
+            h1 { font-size: 1.55rem; margin-bottom: 24px; }
         }
         .gallery img {
             width: 100%;
             height: auto;
             border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            display: block;
             cursor: pointer;
-            transition: transform 0.2s ease;
+            transition: filter 0.2s ease;
         }
         .gallery img:hover {
-            transform: scale(1.05);
+            filter: brightness(1.08);
         }
 
         /* Lightbox styles */
@@ -143,83 +158,103 @@
 
         const images = [
             {
+                width: 1365, height: 2048,
                 src: 'assets/images/photography/geminids-2025.jpg',
                 description: 'The 2025 Geminids streak across the southern sky, with the Large and Small Magellanic Clouds above the lake.'
             },
             {
+                width: 1365, height: 2048,
                 src: 'assets/images/photography/tsuchinshan-atlas-2024.jpg',
                 description: 'Comet C/2023 A3 (Tsuchinshan–ATLAS) fans its long dust tail across the twilight sky over Harlingen, the Netherlands, on 14 October 2024.'
             },
             {
+                width: 2048, height: 1544,
                 src: 'assets/images/photography/smc-channels.jpg',
                 description: 'The Small Magellanic Cloud in RGB, with Hα and [O III] revealing red and turquoise clouds of glowing gas. The bright cluster on the right is 47 Tucanae.'
             },
             {
+                width: 2048, height: 1481,
                 src: 'assets/images/photography/rho-ophiuchi-channels.jpg',
                 description: 'Around Antares and Rho Ophiuchi, adding Hα brings out faint red arcs, while the dark dust lanes stand out in all four views.'
             },
             {
-            src: 'assets/images/photography/ISS_Jupiter_correct_satellite_name.PNG',
+                width: 728, height: 512,
+                src: 'assets/images/photography/ISS_Jupiter_correct_satellite_name.PNG',
                 description: 'The international space station transited Jupiter.'
             },
             {
-            src: 'assets/images/photography/IMG_3670.JPG',
+                width: 5472, height: 3648,
+                src: 'assets/images/photography/IMG_3670.JPG',
                 description: 'Star trails over Beijing Normal University.'
             },
             {
-            src: 'assets/images/photography/IMG_3671.jpg',
+                width: 5472, height: 3648,
+                src: 'assets/images/photography/IMG_3671.jpg',
                 description: 'Star trails above the main building of Beijing Normal University.'
             },
             {
-            src: 'assets/images/photography/IMG_9618.JPG',
+                width: 5184, height: 3456,
+                src: 'assets/images/photography/IMG_9618.JPG',
                 description: 'The 85cm telescope at Xinglong Observatory with star trails.'
             },
             {
-            src: 'assets/images/photography/IMG_4483 2.JPG',
+                width: 4180, height: 6264,
+                src: 'assets/images/photography/IMG_4483 2.JPG',
                 description: 'The Aquariid meteor shower, this photo was selected as NASA’s Astronomy Picture of the Day (APOD).'
             },
             {
-            src: 'assets/images/photography/C2020_F3_ligang.JPG',
+                width: 13538, height: 5795,
+                src: 'assets/images/photography/C2020_F3_ligang.JPG',
                 description: 'An island in Dalian with Comet NEOWISE.'
             },
             {
-            src: 'assets/images/photography/DSC_5885.JPG',
+                width: 2500, height: 3746,
+                src: 'assets/images/photography/DSC_5885.JPG',
                 description: 'Comet NEOWISE with a Jedi.'
             },
             {
-            src: 'assets/images/photography/perseid 2.JPG',
+                width: 4160, height: 6240,
+                src: 'assets/images/photography/perseid 2.JPG',
                 description: 'Meteor shower over "Tatooine".'
             },
             {
-            src: 'assets/images/photography/0812四人合影.JPG',
-                description: 'A group photo of four people with the Perseid meteor shower over the Pyrenees.'
-            },
-            {
-            src: 'assets/images/photography/2021双子 红2 2.JPG',
-                description: 'Geminid meteor shower over snow-covered mountains.'
-            },
-            {
-            src: 'assets/images/photography/solar-eclipse-spectrum-timelapse.JPG',
-                description: 'The solar spectrum during the 2023 total solar eclipse, showing clear emission lines of chromosphere and prominence .'
-            },
-            {
-            src: 'assets/images/photography/月落后星空 拷贝.JPG',
-                description: 'The Galactic Center over the island of Hawaii.'
-            },
-            {
-            src: 'assets/images/photography/TIMELAPSE_0197-已增强-NR.JPG',
-                description: 'The maximum phase of the 2024 total solar eclipse.'
-            },
-            {
-            src: 'assets/images/photography/日食串串 拷贝.JPG',
+                width: 1430, height: 7928,
+                src: 'assets/images/photography/日食串串 拷贝.JPG',
                 description: 'A sequence of the 2024 solar eclipse.'
             },
             {
-            src: 'assets/images/photography/HDR日食日冕.JPG',
+                width: 4160, height: 6080,
+                src: 'assets/images/photography/0812四人合影.JPG',
+                description: 'A group photo of four people with the Perseid meteor shower over the Pyrenees.'
+            },
+            {
+                width: 4120, height: 6047,
+                src: 'assets/images/photography/2021双子 红2 2.JPG',
+                description: 'Geminid meteor shower over snow-covered mountains.'
+            },
+            {
+                width: 6240, height: 4160,
+                src: 'assets/images/photography/月落后星空 拷贝.JPG',
+                description: 'The Galactic Center over the island of Hawaii.'
+            },
+            {
+                width: 4000, height: 2256,
+                src: 'assets/images/photography/TIMELAPSE_0197-已增强-NR.JPG',
+                description: 'The maximum phase of the 2024 total solar eclipse.'
+            },
+            {
+                width: 2979, height: 3883,
+                src: 'assets/images/photography/HDR日食日冕.JPG',
                 description: 'This photo of the 2024 total solar eclipse showcases the details of the corona and the dark side of the Moon.'
             },
             {
-            src: 'assets/images/photography/流星景1 拷贝.JPG',
+                width: 5477, height: 14000,
+                src: 'assets/images/photography/solar-eclipse-spectrum-timelapse.JPG',
+                description: 'The solar spectrum during the 2023 total solar eclipse, showing clear emission lines of chromosphere and prominence .'
+            },
+            {
+                width: 3561, height: 5376,
+                src: 'assets/images/photography/流星景1 拷贝.JPG',
                 description: 'The Perseid meteor shower over the Pyrenees.'
             }
         ];
@@ -242,8 +277,19 @@
             const anchor = document.createElement('a');
             anchor.href = "#";
             const img = document.createElement('img');
+            img.width = image.width;
+            img.height = image.height;
+            img.decoding = 'async';
+            if (index >= 6) img.loading = 'lazy';
+            img.addEventListener('load', () => {
+                if (img.naturalWidth && img.naturalHeight && img.naturalWidth * image.height !== img.naturalHeight * image.width) {
+                    image.width = img.naturalWidth;
+                    image.height = img.naturalHeight;
+                    layoutGallery();
+                }
+            });
             img.src = image.src;
-            img.alt = `Photo ${index + 1}`;
+            img.alt = image.description;
             anchor.appendChild(img);
             galleryElement.appendChild(anchor);
 
@@ -252,6 +298,26 @@
                 showImage(index);
             });
         });
+
+        function layoutGallery() {
+            const style = getComputedStyle(galleryElement);
+            const columns = Number(style.getPropertyValue('--columns'));
+            const gap = parseFloat(style.getPropertyValue('--gap'));
+            const width = (galleryElement.clientWidth - gap * (columns - 1)) / columns;
+            const bottoms = Array(columns).fill(0);
+            images.forEach((photo, index) => {
+                const col = bottoms.indexOf(Math.min(...bottoms));
+                const tile = galleryElement.children[index];
+                tile.style.width = width + 'px';
+                tile.style.left = col * (width + gap) + 'px';
+                tile.style.top = bottoms[col] + 'px';
+                bottoms[col] += width * photo.height / photo.width + gap;
+            });
+            galleryElement.style.height = (Math.max(...bottoms) - gap) + 'px';
+        }
+        layoutGallery();
+        window.addEventListener('resize', layoutGallery);
+        if ('ResizeObserver' in window) new ResizeObserver(layoutGallery).observe(galleryElement);
 
         prevButton.addEventListener('click', (e) => {
             e.preventDefault();
