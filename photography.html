@@ -128,7 +128,37 @@
             right: 100px; /* 调整右箭头的位置，使其保持在屏幕内 */
         }
     </style>
-</head>
+<style>
+body{font-family:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+:focus-visible{outline:3px solid #42cfff;outline-offset:4px}
+.action,.action:visited,.back-to-home a,.site-nav .nav-links .cv,.lightbox a,.site-nav button{
+ box-sizing:border-box;align-items:center;justify-content:center;gap:10px;border:1px solid #c6eaff66;border-radius:40px;
+ color:#f6fcff;background:linear-gradient(120deg,#264561aa,#081628cf);backdrop-filter:blur(16px);
+ box-shadow:inset 0 1px #ffffff20,0 6px 22px #00122733;text-decoration:none;font-weight:600;line-height:1.2;
+ transition:translate .22s,box-shadow .22s,border-color .22s,background .22s}
+.action,.back-to-home a,.lightbox a{display:inline-flex;padding:0 23px;min-height:48px;font-size:16px;font-weight:600}
+.site-nav .nav-links .cv,.action.primary,.action.primary:visited{color:#061b30;background:linear-gradient(115deg,#a7ffef,#80dcff 55%,#adbaff);border-color:#d9faff99}
+.action:hover,.back-to-home a:hover,.site-nav .nav-links .cv:hover,.lightbox a:hover,.site-nav button:hover{translate:0 -2px;border-color:#99f5ff;box-shadow:0 0 24px #55caff50,inset 0 1px #fff5;text-decoration:none}
+.action:active,.lightbox a:active{translate:0 1px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;translate:none!important}}
+</style><style>
+html,body{margin:0;min-height:100%;color:#f2f7ff;background:#060d1b}
+body{background:radial-gradient(ellipse 80% 540px at 50% 0,#193959,transparent),#060d1b}
+.back-to-home{text-align:left;margin:8px 0 24px}
+.back-to-home a{font-size:15px;min-height:44px}
+h1{font-size:clamp(36px,5vw,72px);line-height:1.1;letter-spacing:-.05em;margin:12px 0 42px;color:#f0faff}
+h1:before{content:"GANG LI";display:block;color:#99eaff;letter-spacing:.34em;font-size:13px;margin-bottom:16px}
+.gallery>a{border-radius:16px;box-shadow:0 0 0 1px #fff2;transition:box-shadow .3s}
+.gallery img{border-radius:0;transition:transform .5s,filter .3s}
+.gallery>a:is(:hover,:focus-visible){box-shadow:0 0 0 1px #92eeff,0 8px 28px #398bc433}
+.gallery>a:is(:hover,:focus-visible) img{transform:scale(1.025)}
+.lightbox{box-sizing:border-box;background:#020710f5;backdrop-filter:blur(16px)}
+.lightbox img{max-height:75svh;max-width:calc(100% - 120px);object-fit:contain}
+.lightbox p{max-width:760px;font-size:clamp(15px,1.4vw,19px);line-height:1.5;color:#e1eefb}
+.lightbox .prev,.lightbox .next,.lightbox .lightbox-close{width:48px;height:48px;padding:0;font-size:22px;background:#10243cd9;z-index:1002}
+.lightbox .prev{left:16px}.lightbox .next,.lightbox .lightbox-close{right:16px}.lightbox .lightbox-close{top:16px;font-size:30px}
+@media(max-width:700px){.lightbox{padding:66px 10px 82px}.lightbox img{max-width:100%;max-height:55svh}.lightbox .prev,.lightbox .next{top:auto;bottom:16px;transform:none}.lightbox .prev{left:calc(50% - 58px)}.lightbox .next{right:calc(50% - 58px)}.lightbox p{overflow:auto}h1{margin-bottom:26px}}
+</style></head>
 
     
 <body>
@@ -136,15 +166,15 @@
         <div class="back-to-home">
             <a href="index.html">&larr; Back to Home</a>
         </div>
-        <h1>My Photography Portfolio</h1>
+        <h1>Photography</h1>
         <div class="gallery" id="gallery"></div>
     </div>
 
     <div id="lightbox" class="lightbox">
-        <a href="#" class="lightbox-close">&times;</a>
-        <a href="#" class="prev">&#10094;</a>
+        <a href="#" class="lightbox-close" aria-label="Close photo">&times;</a>
+        <a href="#" class="prev" aria-label="Previous photo">&#10094;</a>
         <img src="" alt="">
-        <a href="#" class="next">&#10095;</a>
+        <a href="#" class="next" aria-label="Next photo">&#10095;</a>
         <p></p>
     </div>
 
@@ -366,6 +396,12 @@
         lightboxElement.querySelector('.lightbox-close').addEventListener('click', (e) => {
             e.preventDefault();
             hideLightbox();
+        });
+    document.addEventListener('keydown', event => {
+            if (!lightboxElement.classList.contains('active')) return;
+            if (event.key === 'Escape') hideLightbox();
+            if (event.key === 'ArrowLeft') prevButton.click();
+            if (event.key === 'ArrowRight') nextButton.click();
         });
     </script>
 </body>

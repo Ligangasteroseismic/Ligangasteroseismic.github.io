@@ -209,7 +209,44 @@ html{scroll-padding-top:70px;scroll-behavior:smooth}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
-</head>
+<style>
+body{font-family:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+:focus-visible{outline:3px solid #42cfff;outline-offset:4px}
+.action,.action:visited,.back-to-home a,.site-nav .nav-links .cv,.lightbox a,.site-nav button{
+ box-sizing:border-box;align-items:center;justify-content:center;gap:10px;border:1px solid #c6eaff66;border-radius:40px;
+ color:#f6fcff;background:linear-gradient(120deg,#264561aa,#081628cf);backdrop-filter:blur(16px);
+ box-shadow:inset 0 1px #ffffff20,0 6px 22px #00122733;text-decoration:none;font-weight:600;line-height:1.2;
+ transition:translate .22s,box-shadow .22s,border-color .22s,background .22s}
+.action,.back-to-home a,.lightbox a{display:inline-flex;padding:0 23px;min-height:48px;font-size:16px;font-weight:600}
+.site-nav .nav-links .cv,.action.primary,.action.primary:visited{color:#061b30;background:linear-gradient(115deg,#a7ffef,#80dcff 55%,#adbaff);border-color:#d9faff99}
+.action:hover,.back-to-home a:hover,.site-nav .nav-links .cv:hover,.lightbox a:hover,.site-nav button:hover{translate:0 -2px;border-color:#99f5ff;box-shadow:0 0 24px #55caff50,inset 0 1px #fff5;text-decoration:none}
+.action:active,.lightbox a:active{translate:0 1px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;translate:none!important}}
+</style><style>
+.site-nav,.site-nav.solid,.site-nav.open{background:none;box-shadow:none;backdrop-filter:none;top:14px;pointer-events:none}
+.nav-inner{pointer-events:auto;position:relative;max-width:1110px;margin:0 auto;width:calc(100% - 36px);box-sizing:border-box;padding:0 14px 0 24px;height:64px;background:#071429cb;border:1px solid #cae9ff35;backdrop-filter:blur(22px);border-radius:36px;box-shadow:0 8px 36px #01081933}
+.site-nav.solid .nav-inner{background:#071429f2}
+.brand svg{filter:drop-shadow(0 0 7px #6acfff99)}
+.nav-links{gap:4px}.nav-links a{padding:11px 14px;border-radius:30px;transition:background .2s}
+.nav-links a:hover,.nav-links a[aria-current]{background:#80dfff20;color:#a8eeff;text-decoration:none}
+.nav-links a[aria-current]:after{display:none}.site-nav .nav-links .cv{padding:11px 20px;margin-left:8px}
+.hero{min-height:540px;height:76svh;background-position:center 47%}
+.hero::before{background:linear-gradient(180deg,#03152f52,#0616384a 45%,#020b1ecc)}
+.hero-content{padding:0 16px 44px}
+.hero h1{font-size:clamp(64px,8vw,112px);letter-spacing:-.055em;line-height:1.08;color:white;text-shadow:0 4px 32px #06132c55}
+.hero .tagline{font-size:clamp(16px,1.6vw,22px);color:#effaff;margin:15px 0 28px;text-shadow:0 1px 6px #061632}
+.hero-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.action svg{width:20px;height:20px}
+.section,.section:nth-of-type(odd){background:#f3f7fc;color:#263950}
+.section:nth-of-type(odd){background:#fff}
+.section h2{color:#0c213c;letter-spacing:-.04em;font-size:clamp(32px,4vw,46px);margin-top:0}
+.section h2:before{content:"";display:block;width:52px;height:4px;background:linear-gradient(90deg,#008baf,#8177ff);border-radius:5px;margin-bottom:14px}
+.section a:not(.action),.section a:not(.action):visited{color:#05668c;text-underline-offset:4px}
+.experience-item{border-color:#379dc8;background:#fff;border-radius:12px;box-shadow:0 4px 20px #183c6010}
+.profile-image{border-radius:22px;box-shadow:0 12px 30px #14365425}
+@media(max-width:950px){.nav-links a{padding:10px 8px}.site-nav a{font-size:14px}}
+@media(max-width:840px){.nav-inner{height:58px;padding:0 7px 0 16px}.nav-links{top:calc(100% + 8px);border-radius:22px;padding:12px;align-items:stretch}.nav-links a{padding:13px 16px}.site-nav .nav-links .cv{margin:4px 0}.hero-content{padding-bottom:0}.section{padding:44px 16px}.section .container{padding:4px}.about-text,.column{min-width:0;flex-basis:100%;overflow-wrap:anywhere}.hero-actions{gap:9px}.hero-actions a{font-size:14px;padding:0 15px}.hero .tagline{max-width:340px;margin:16px auto 24px;text-wrap:balance}}
+</style></head>
 
 <body id="top">
 <nav class="site-nav" aria-label="Main"><div class="nav-inner">
@@ -220,8 +257,9 @@ html{scroll-padding-top:70px;scroll-behavior:smooth}
     <!-- 头部部分 -->
     <header class="hero">
         <div class="hero-content">
-            <h1>Welcome to Gang Li's page</h1>
-            <p class="tagline"> Asteroseismologist | Astrophotographer | Scuba diver </p>
+            <h1>Gang Li</h1>
+            <p class="tagline">Asteroseismologist · Astrophotographer · Scuba diver</p>
+<div class="hero-actions"><a class="action primary" href="#research">Research <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a><a class="action" href="photography.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg> Photography</a></div>
         </div>
     </header>
 
@@ -242,7 +280,7 @@ html{scroll-padding-top:70px;scroll-behavior:smooth}
                 </script>
                 </p>
                 <p><a href="https://scixplorer.org/public-libraries/Os99jcJ7SzKd_JrdE0dtGg" target="_blank" rel="noopener">View my publications on SciX</a></p>
-                <p><a href="files/Gang_CV.pdf" download="Gang_Li_CV.pdf">Download my CV (PDF)</a></p>
+                <p><a class="action" href="files/Gang_CV.pdf" download="Gang_Li_CV.pdf">Download my CV (PDF)</a></p>
             </div>
         </div>
       </div>
@@ -330,7 +368,7 @@ html{scroll-padding-top:70px;scroll-behavior:smooth}
     <section class="section" id="gallery">
     <div class="container">
         <h2>My gallery</h2>
-        <p>In addition to my work in astronomy, I also have a passion for photography and scuba diving. <a href="photography.html" target="_blank">Click here to view my photography gallery</a>.</p>
+        <p>In addition to my work in astronomy, I also have a passion for photography and scuba diving. </p><p><a class="action" href="photography.html">View photography ↗</a></p>
     </div>
 </section>
 
