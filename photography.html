@@ -159,6 +159,31 @@
         const images = [
             {
                 width: 1365, height: 2048,
+                src: 'assets/images/photography/CORONA DETAIL WITH HUMAN 拷贝.jpg',
+                description: 'On 12 August 2026, as the solar corona came into view over Spain, I got down on one knee.'
+            },
+            {
+                width: 2048, height: 1155,
+                src: 'assets/images/photography/TIMELAPSE_1223-已增强-NR.jpg',
+                description: 'A wider view of the proposal. The eclipsed Sun hangs just above the hillside beside the old stone wall.'
+            },
+            {
+                width: 1365, height: 2048,
+                src: 'assets/images/photography/eclipse series 拷贝.jpg',
+                description: 'We watched together as the Sun crossed the sky. This sequence traces its path from one diamond ring to the next.'
+            },
+            {
+                width: 2048, height: 1364,
+                src: 'assets/images/photography/HYPERLAPSE_0263-已增强-NR.jpg',
+                description: 'During the 2026 solar eclipse, the valley fell into shadow while a band of orange light lingered along the horizon.'
+            },
+            {
+                width: 2048, height: 1365,
+                src: 'assets/images/photography/meteor shower Li Chen 2.jpg',
+                description: 'Under the August sky in Spain, we watched meteors streak above the stone walls on the ridge.'
+            },
+            {
+                width: 1365, height: 2048,
                 src: 'assets/images/photography/geminids-2025.jpg',
                 description: 'The 2025 Geminids streak across the southern sky, with the Large and Small Magellanic Clouds above the lake.'
             },
@@ -265,6 +290,7 @@
         function showImage(index) {
             currentIndex = index;
             lightboxImg.src = images[index].src;
+            lightboxImg.alt = images[index].description;
             lightboxDescription.textContent = images[index].description;
             lightboxElement.classList.add('active');
         }
